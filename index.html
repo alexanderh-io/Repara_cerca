@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REPARA CERCA | Red Distrital de Talleres de Reparación</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR ÚNICA (1 SOLA FILA) -->
+  <header class="header-unico">
+    <nav class="nav-unica" aria-label="Navegación principal">
+      <!-- Extremo Izquierdo: Logo SVG de reparación + REPARA + CERCA (visible en Inicio y Consulta) -->
+      <a href="#inicio" class="marca-logo" id="marca-logo-principal" data-ir="vista-inicio" aria-label="Ir al inicio de REPARA CERCA">
+        <span class="marca-icono" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+        </span>
+        <span class="marca-textos">
+          <strong class="marca-nombre">REPARA</strong>
+          <small class="marca-subnombre">CERCA</small>
+        </span>
+      </a>
+
+      <!-- Centro: Apartados principales -->
+      <div class="nav-centro" role="tablist" aria-label="Secciones de la red distrital">
+        <button type="button" class="nav-item activo" role="tab" aria-selected="true" data-vista="vista-inicio">
+          Inicio
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" data-vista="vista-consulta">
+          Consulta
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" data-vista="vista-talleres">
+          Registrar Taller
+        </button>
+        <button type="button" class="nav-item" role="tab" aria-selected="false" data-vista="vista-comparar">
+          Comparar
+        </button>
+      </div>
+
+      <!-- Extremo Derecho: Notificaciones + Perfil / Acceso -->
+      <div class="nav-derecha">
+        <button type="button" class="btn-icono-campana" id="btn-notificaciones" aria-label="Notificaciones de reparación">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="punto-notificacion" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="btn-perfil-usuario" id="btn-abrir-perfil" data-vista="vista-perfil">
+          <span class="avatar-circulo" id="avatar-inicial" aria-hidden="true">R</span>
+          <span id="nombre-perfil-header">Perfil / Acceso</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- =================================================================
+         PANTALLA DE INICIO POR DEFECTO (HERO 2 COLUMNAS + VISTA PREVIA)
+         ================================================================= -->
+    <section id="vista-inicio" class="vista-panel activo" role="tabpanel">
+      <div class="hero-inicio-grid">
+        <!-- Columna Izquierda: Etiqueta + Título Gigante + Descripción + Botones -->
+        <div class="hero-inicio-izq">
+          <span class="pildora-contexto">Red Distrital de Economía Circular</span>
+          <h1 class="titulo-hero-gigante">
+            Alarga la vida de tus objetos y <span class="texto-acento">repara cerca</span> de tu hogar
+          </h1>
+          <p class="descripcion-hero-inicio">
+            Localiza talleres verificados de bicicletas, electrodomésticos y prendas en tu distrito, coordina una cita en minutos y consulta el avance real de tu reparación.
+          </p>
+
+          <div class="grupo-botones-hero">
+            <button type="button" class="btn btn-acento btn-lg" data-ir="vista-consulta">
+              Explorar talleres →
+            </button>
+            <button type="button" class="btn btn-secundario btn-lg" id="btn-hero-login">
+              Iniciar sesión
+            </button>
+            <button type="button" class="btn btn-borde btn-lg" id="btn-hero-registro">
+              Crear cuenta
+            </button>
+          </div>
+
+          <div class="insignias-hero-pie">
+            <span>✓ Talleres distritales verificados</span>
+            <span>✓ Seguimiento por código</span>
+            <span>✓ Menos residuos urbanos</span>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Tarjeta de Vista Previa Interactiva -->
+        <div class="hero-inicio-der">
+          <article class="tarjeta-preview-inicio" aria-label="Vista previa de seguimiento y red distrital">
+            <div class="cabecera-preview">
+              <span class="etiqueta-estado estado-activo">● Red Distrital Activa</span>
+              <span class="texto-secundario-sm">Vista previa en vivo</span>
+            </div>
+
+            <div class="bloque-kpi-preview">
+              <span class="kpi-sub">Talleres disponibles hoy</span>
+              <div class="kpi-numero-fila">
+                <strong class="kpi-numero">24</strong>
+                <span class="kpi-badge">3 especialidades</span>
+              </div>
+              <p class="texto-secundario-sm">Bicicletas • Electrodomésticos • Prendas</p>
+            </div>
+
+            <!-- Consulta rápida de avance desde Inicio -->
+            <div class="mini-tracker-preview">
+              <label for="input-codigo-inicio">Consulta rápida de avance (Ej. RC-104)</label>
+              <div class="fila-tracker-inicio">
+                <input type="text" id="input-codigo-inicio" class="input-select" value="RC-104" placeholder="Código de ticket">
+                <button type="button" class="btn btn-secundario" id="btn-check-inicio">Verificar</button>
+              </div>
+              <div id="resultado-tracker-inicio" class="estado-ticket-caja" aria-live="polite">
+                <strong>Ticket RC-104 (Taller CicloAndes):</strong> Ajuste de frenos hidráulicos — <em>Listo para recoger (100%)</em>.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SEGMENTO 1: CONSULTA (FILTROS + TALLERES + AGENDAR + AVANCE + REPARA-BOT)
+         ================================================================= -->
+    <section id="vista-consulta" class="vista-panel" role="tabpanel">
+      <div class="hero-buscador">
+        <h1>Consulta talleres, agenda atención y sigue tu reparación</h1>
+        <p>Filtra por especialidad o distrito, presiona Consultar y gestiona tu atención en un solo lugar.</p>
+
+        <form id="form-busqueda-talleres" class="barra-busqueda-principal">
+          <label for="input-buscar-taller" class="sr-only">Buscar taller, servicio o distrito</label>
+          <input type="search" id="input-buscar-taller" class="input-busqueda" placeholder="Buscar por servicio, taller o distrito (ej. Licuadora, Frenos, Basta, Miraflores)">
+          <button type="submit" id="btn-consultar-talleres" class="btn btn-acento">Consultar</button>
+        </form>
+
+        <div class="filtros-checkbox-fila" role="group" aria-label="Filtros por especialidad">
+          <label class="check-etiqueta">
+            <input type="checkbox" class="chk-categoria" value="Bicicletas" checked> Bicicletas
+          </label>
+          <label class="check-etiqueta">
+            <input type="checkbox" class="chk-categoria" value="Electrodomésticos" checked> Electrodomésticos
+          </label>
+          <label class="check-etiqueta">
+            <input type="checkbox" class="chk-categoria" value="Prendas" checked> Prendas y Textil
+          </label>
+          <label class="check-etiqueta">
+            <input type="checkbox" id="chk-atencion-hoy"> Atención hoy
+          </label>
+        </div>
+      </div>
+
+      <!-- Barra de herramientas rápidas: [AGENDAR] y Consultar avance -->
+      <div class="barra-acciones-consulta">
+        <div class="bloque-agendar-banner">
+          <div>
+            <strong>¿Necesitas coordinar una reparación presencial?</strong>
+            <p class="texto-secundario-sm">Reserva horario directo en cualquier taller distrital sin hacer filas.</p>
+          </div>
+          <button type="button" class="btn btn-acento" id="btn-abrir-agendar">AGENDAR ATENCIÓN</button>
+        </div>
+
+        <div class="bloque-avance-consulta">
+          <label for="input-codigo-avance" class="sr-only">Código de seguimiento</label>
+          <input type="text" id="input-codigo-avance" class="input-select" placeholder="Código de avance (ej. RC-104 o RC-208)">
+          <button type="button" class="btn btn-secundario" id="btn-consultar-avance">Ver avance</button>
+        </div>
+      </div>
+      <div id="salida-avance-consulta" class="alerta-estado" aria-live="polite" style="margin-bottom: 18px;"></div>
+
+      <!-- Cuadrícula de Talleres en tarjetas horizontales -->
+      <p id="contador-talleres" class="texto-contador" aria-live="polite"></p>
+      <div id="grid-talleres-consulta" class="grid-cuadritos-talleres"></div>
+
+      <!-- Debajo de los talleres: REPARA-BOT horizontal -->
+      <section class="panel-reparabot-horizontal" aria-labelledby="titulo-reparabot">
+        <div class="reparabot-cabecera">
+          <div class="reparabot-identidad">
+            <span class="icono-ia" aria-hidden="true">✦</span>
+            <div>
+              <h2 id="titulo-reparabot">REPARA-BOT • Asistente Distrital de Diagnóstico</h2>
+              <p class="texto-secundario-sm">Escribe tu duda sobre fallas en bicicletas, electrodomésticos o prendas y te orientamos al instante.</p>
+            </div>
+          </div>
+          <div class="reparabot-sugerencias">
+            <button type="button" class="btn btn-borde btn-chip-bot" data-pregunta="Mi licuadora no enciende">Licuadora no enciende</button>
+            <button type="button" class="btn btn-borde btn-chip-bot" data-pregunta="Frenos de bicicleta suenan">Frenos suenan</button>
+            <button type="button" class="btn btn-borde btn-chip-bot" data-pregunta="Cambio de cierre en casaca">Cierre de casaca</button>
+          </div>
+        </div>
+
+        <form id="form-reparabot" class="reparabot-form-fila">
+          <label for="input-reparabot" class="sr-only">Consulta a REPARA-BOT</label>
+          <input type="text" id="input-reparabot" class="input-busqueda" placeholder="Escribe tu consulta técnica aquí (ej. ¿Cuánto cuesta cambiar el cable de freno?)">
+          <button type="submit" class="btn btn-secundario">Preguntar a REPARA-BOT</button>
+        </form>
+
+        <div id="respuesta-reparabot" class="reparabot-respuesta" aria-live="polite">
+          <strong>REPARA-BOT:</strong> Hola, estoy listo para ayudarte a diagnosticar tu objeto o recomendarte el taller distrital más cercano.
+        </div>
+      </section>
+    </section>
+
+    <!-- =================================================================
+         SEGMENTO 2: DUEÑOS DE TALLERES ([NUEVO TALLER] + NUEVOS SERVICIOS)
+         ================================================================= -->
+    <section id="vista-talleres" class="vista-panel" role="tabpanel">
+      <div class="hero-buscador">
+        <h1>Portal para Dueños de Talleres</h1>
+        <p>Registra un nuevo taller en la red distrital o actualiza los parámetros de servicio de un taller existente.</p>
+      </div>
+
+      <div class="grid-dos-paneles-duenos">
+        <!-- Bloque 1: [NUEVO TALLER] con validación preventiva y Registrar / Cancelar -->
+        <article class="tarjeta-panel-gestion">
+          <div class="cabecera-tarjeta-gestion">
+            <span class="etiqueta-estado estado-activo">[NUEVO TALLER]</span>
+            <h2>Registrar nuevo taller distrital</h2>
+            <p class="texto-secundario-sm">Completa todos los campos obligatorios para incorporar tu local a REPARA CERCA.</p>
+          </div>
+
+          <form id="form-nuevo-taller" class="formulario-auth" novalidate>
+            <div class="campo-formulario">
+              <label for="nt-nombre">Nombre comercial del taller *</label>
+              <input type="text" id="nt-nombre" class="input-select" placeholder="Ej. Taller ElectroSur" required>
+              <span id="fb-nt-nombre" class="feedback-vivo" aria-live="polite"></span>
+            </div>
+
+            <div class="campo-formulario">
+              <label for="nt-categoria">Especialidad principal *</label>
+              <select id="nt-categoria" class="input-select">
+                <option value="">-- Selecciona especialidad --</option>
+                <option value="Bicicletas">Bicicletas</option>
+                <option value="Electrodomésticos">Electrodomésticos</option>
+                <option value="Prendas">Prendas y Textil</option>
+              </select>
+              <span id="fb-nt-categoria" class="feedback-vivo" aria-live="polite"></span>
+            </div>
+
+            <div class="campo-formulario">
+              <label for="nt-distrito">Distrito y dirección exacta *</label>
+              <input type="text" id="nt-distrito" class="input-select" placeholder="Ej. Surco - Av. Ayacucho 420" required>
+              <span id="fb-nt-distrito" class="feedback-vivo" aria-live="polite"></span>
+            </div>
+
+            <div class="campo-formulario">
+              <label for="nt-servicio-base">Servicio principal y tarifa base (S/) *</label>
+              <input type="text" id="nt-servicio-base" class="input-select" placeholder="Ej. Mantenimiento general - S/ 35" required>
+              <span id="fb-nt-servicio" class="feedback-vivo" aria-live="polite"></span>
+            </div>
+
+            <div id="alerta-nuevo-taller" class="alerta-estado" role="alert"></div>
+
+            <div class="acciones-tarjeta">
+              <button type="submit" class="btn btn-acento">Registrar taller</button>
+              <button type="button" class="btn btn-borde" id="btn-cancelar-nuevo-taller">Cancelar</button>
+            </div>
+          </form>
+        </article>
+
+        <!-- Bloque 2: NUEVOS SERVICIOS (Verificar si el taller existe, editar parámetros y Confirmar / Cancelar) -->
+        <article class="tarjeta-panel-gestion">
+          <div class="cabecera-tarjeta-gestion">
+            <span class="etiqueta-estado estado-neutro">[NUEVOS SERVICIOS]</span>
+            <h2>Editar servicios de taller existente</h2>
+            <p class="texto-secundario-sm">Ingresa el nombre del taller; si existe en la red, podrás editar sus parámetros de servicio.</p>
+          </div>
+
+          <div class="formulario-auth">
+            <div class="campo-formulario">
+              <label for="buscar-taller-existente">Nombre del taller registrado</label>
+              <div class="fila-tracker-inicio">
+                <input type="text" id="buscar-taller-existente" class="input-select" placeholder="Ej. CicloAndes, ElectroFix Lima o Puntada Fina">
+                <button type="button" class="btn btn-secundario" id="btn-verificar-taller">Verificar</button>
+              </div>
+              <span id="fb-verificacion-taller" class="feedback-vivo" aria-live="polite"></span>
+            </div>
+
+            <!-- Panel editable que se habilita cuando el taller existe -->
+            <form id="form-editar-servicios" class="panel-edicion-servicios" style="display: none;" novalidate>
+              <h3 id="titulo-taller-editando" style="font-size: 1rem;">Editando parámetros de servicio</h3>
+
+              <div class="campo-formulario">
+                <label for="edit-nuevo-servicio">Agregar o actualizar servicio destacado</label>
+                <input type="text" id="edit-nuevo-servicio" class="input-select" required>
+              </div>
+
+              <div class="campo-formulario">
+                <label for="edit-precio-base">Tarifa referencial (S/)</label>
+                <input type="number" id="edit-precio-base" class="input-select" min="5" max="1000" required>
+              </div>
+
+              <div class="campo-formulario">
+                <label for="edit-tiempo-entrega">Tiempo estimado de atención</label>
+                <input type="text" id="edit-tiempo-entrega" class="input-select" placeholder="Ej. 24 horas / En el día" required>
+              </div>
+
+              <div class="acciones-tarjeta">
+                <button type="submit" class="btn btn-acento">Confirmar cambios</button>
+                <button type="button" class="btn btn-borde" id="btn-cancelar-edicion">Cancelar</button>
+              </div>
+            </form>
+
+            <div id="alerta-editar-servicio" class="alerta-estado" role="alert"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SEGMENTO 3: COMPARAR TALLERES (SELECTORES VACÍOS + VALIDACIÓN + IA)
+         ================================================================= -->
+    <section id="vista-comparar" class="vista-panel" role="tabpanel">
+      <div class="hero-buscador">
+        <h1>Comparar talleres distritales</h1>
+        <p>Selecciona dos talleres para contrastar tarifas, tiempos y garantía, y recibe una recomendación con IA.</p>
+      </div>
+
+      <div class="layout-dos-columnas">
+        <div class="columna-izquierda">
+          <div class="grid-comparador">
+            <!-- Taller 1 -->
+            <article class="tarjeta-comparar destacada">
+              <span class="etiqueta-estado estado-activo">Taller 1</span>
+              <div class="campo-formulario" style="margin-top: 10px;">
+                <label for="select-taller-1">Selecciona Taller 1</label>
+                <select id="select-taller-1" class="input-select"></select>
+              </div>
+              <div id="datos-taller-1" class="lista-especificaciones"></div>
+            </article>
+
+            <!-- Taller 2 -->
+            <article class="tarjeta-comparar">
+              <span class="etiqueta-estado estado-neutro">Taller 2</span>
+              <div class="campo-formulario" style="margin-top: 10px;">
+                <label for="select-taller-2">Selecciona Taller 2</label>
+                <select id="select-taller-2" class="input-select"></select>
+              </div>
+              <div id="datos-taller-2" class="lista-especificaciones"></div>
+            </article>
+          </div>
+
+          <!-- Parámetros del usuario + Botón explícito Comparar + Validación -->
+          <div class="caja-recomendacion-uso">
+            <h3>Tus prioridades para esta reparación</h3>
+            <div class="filtros-checkbox-fila" style="justify-content: flex-start; margin: 10px 0 16px;">
+              <label class="check-etiqueta">
+                <input type="checkbox" id="prio-precio" checked> Menor tarifa posible
+              </label>
+              <label class="check-etiqueta">
+                <input type="checkbox" id="prio-rapidez"> Entrega rápida el mismo día
+              </label>
+              <label class="check-etiqueta">
+                <input type="checkbox" id="prio-garantia"> Mayor calificación y garantía
+              </label>
+            </div>
+
+            <button type="button" id="btn-comparar-talleres" class="btn btn-acento">
+              Comparar talleres
+            </button>
+
+            <div id="alerta-comparar-talleres" class="alerta-estado" role="alert" style="margin-top: 12px;"></div>
+          </div>
+        </div>
+
+        <aside class="columna-derecha">
+          <div class="panel-lateral-ia">
+            <div class="cabecera-panel-ia">
+              <span class="icono-ia" aria-hidden="true">✦</span>
+              <h2>Recomendación con IA</h2>
+            </div>
+            <div id="resultado-ia-comparacion" class="texto-ia" aria-live="polite">
+              <p>Elige el <strong>Taller 1</strong> y el <strong>Taller 2</strong>, marca tus prioridades y haz clic en <strong>"Comparar talleres"</strong>.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SEGMENTO 4: PERFIL, ACCESIBILIDAD, METAS PROGRESIVAS Y AUTENTICACIÓN
+         (SIN BLOQUE INFERIOR DE NOSOTROS/CONTACTO/FAQ)
+         ================================================================= -->
+    <section id="vista-perfil" class="vista-panel" role="tabpanel">
+      <div class="hero-buscador">
+        <h1>Mi Perfil, Aprendizaje y Accesibilidad</h1>
+        <p>Configura tu experiencia visual, elige qué habilidades de reparación quieres aprender y gestiona tu cuenta segura.</p>
+      </div>
+
+      <div class="layout-dos-columnas">
+        <!-- Columna Izquierda: Accesibilidad + Ruta de Aprendizaje + Barra Progresiva de Metas -->
+        <div class="columna-izquierda">
+          <!-- 1. Accesibilidad -->
+          <article class="tarjeta-comparar" style="margin-bottom: 18px;">
+            <h2>Accesibilidad visual</h2>
+            <p class="texto-secundario-sm" style="margin: 6px 0 12px;">
+              Ajusta el tamaño de letra de toda la aplicación según tu preferencia:
+            </p>
+            <div class="acciones-tarjeta" role="group" aria-label="Tamaño de texto">
+              <button type="button" class="btn btn-borde btn-tamano-texto" data-escala="14px">Pequeño (A-)</button>
+              <button type="button" class="btn btn-secundario btn-tamano-texto" data-escala="16px">Estándar (A)</button>
+              <button type="button" class="btn btn-borde btn-tamano-texto" data-escala="19px">Grande (A+)</button>
+            </div>
+            <p id="estado-accesibilidad" class="texto-contador" style="margin-top: 10px; margin-bottom: 0;" aria-live="polite">
+              Tamaño activo: Estándar (16px)
+            </p>
+          </article>
+
+          <!-- 2. Elección de aprendizaje + Barra de avance progresiva con metas -->
+          <article class="tarjeta-comparar">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <h2>Mi ruta de aprendizaje y metas</h2>
+              <span class="etiqueta-estado estado-activo" id="insignia-nivel-usuario">Nivel: Reparador Inicial</span>
+            </div>
+            <p class="texto-secundario-sm" style="margin: 6px 0 14px;">
+              Elige en qué área quieres aprender a realizar reparaciones básicas en casa y avanza hacia tus metas:
+            </p>
+
+            <!-- Selector de tema de aprendizaje -->
+            <div class="selector-aprendizaje-grid" role="group" aria-label="Elegir tema para aprender">
+              <button type="button" class="btn btn-secundario btn-tema-aprender activo" data-tema="Bicicletas">
+                🚲 Bicicletas
+              </button>
+              <button type="button" class="btn btn-borde btn-tema-aprender" data-tema="Electrodomésticos">
+                🔌 Electrodomésticos
+              </button>
+              <button type="button" class="btn btn-borde btn-tema-aprender" data-tema="Prendas">
+                🧵 Prendas
+              </button>
+            </div>
+
+            <p id="detalle-tema-aprender" class="glosario-ayuda" style="margin: 12px 0 16px;">
+              <strong>Ruta seleccionada (Bicicletas):</strong> Aprende a parchar cámaras, calibrar frenos V-Brake y lubricar la cadena.
+            </p>
+
+            <!-- Barra progresiva estética con hitos/metas -->
+            <div class="caja-metas-progresiva">
+              <div class="cabecera-progreso-metas">
+                <span>Progreso hacia la meta distrital</span>
+                <strong id="texto-progreso-metas">2 de 4 metas completadas (50%)</strong>
+              </div>
+
+              <div class="barra-progresiva-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" id="barra-metas-aria">
+                <div class="barra-progresiva-fill" id="barra-metas-fill" style="width: 50%;"></div>
+              </div>
+
+              <!-- Hitos interactivos para marcar avance -->
+              <div class="lista-hitos-metas">
+                <label class="hito-item">
+                  <input type="checkbox" class="chk-meta-usuario" checked>
+                  <span><strong>Meta 1:</strong> Completar diagnóstico inicial en REPARA-BOT</span>
+                </label>
+                <label class="hito-item">
+                  <input type="checkbox" class="chk-meta-usuario" checked>
+                  <span><strong>Meta 2:</strong> Realizar tu primera reparación o mantenimiento preventivo</span>
+                </label>
+                <label class="hito-item">
+                  <input type="checkbox" class="chk-meta-usuario">
+                  <span><strong>Meta 3:</strong> Completar guía práctica del taller elegido</span>
+                </label>
+                <label class="hito-item">
+                  <input type="checkbox" class="chk-meta-usuario">
+                  <span><strong>Meta 4:</strong> Evitar 5 kg de residuos electrónicos/textiles en el distrito</span>
+                </label>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Columna Derecha: Autenticación con barra preventiva de contraseña en tiempo real -->
+        <aside class="columna-derecha">
+          <div class="tarjeta-auth" style="margin: 0;">
+            <div class="tabs-auth">
+              <button type="button" class="btn btn-secundario" id="tab-modo-registro">Crear Cuenta</button>
+              <button type="button" class="btn btn-borde" id="tab-modo-login">Iniciar Sesión</button>
+            </div>
+
+            <!-- Registro -->
+            <form id="form-registro" class="formulario-auth" novalidate>
+              <h2>Registro en REPARA CERCA</h2>
+              <div class="campo-formulario">
+                <label for="reg-nombre">Nombre completo</label>
+                <input type="text" id="reg-nombre" class="input-select" placeholder="Ej. Carlos Mendoza" required>
+                <span id="feedback-reg-nombre" class="feedback-vivo" aria-live="polite"></span>
+              </div>
+
+              <div class="campo-formulario">
+                <label for="reg-email">Correo electrónico</label>
+                <input type="email" id="reg-email" class="input-select" placeholder="carlos@ejemplo.com" required>
+                <span id="feedback-reg-email" class="feedback-vivo" aria-live="polite"></span>
+              </div>
+
+              <div class="campo-formulario">
+                <label for="reg-pass">Contraseña segura</label>
+                <input type="password" id="reg-pass" class="input-select" placeholder="Crea una contraseña" required>
+
+                <!-- Barra de avance preventiva en tiempo real antes de dar Enter -->
+                <div class="medidor-barra" aria-hidden="true">
+                  <div id="medidor-relleno" class="medidor-relleno"></div>
+                </div>
+                <span id="estado-seguridad-pass" class="feedback-vivo" aria-live="polite">Estado: Escribe una contraseña para verificar seguridad</span>
+
+                <ul class="requisitos-lista">
+                  <li id="item-req-len" class="req-pendiente">✗ Falta: Mínimo 8 caracteres</li>
+                  <li id="item-req-may" class="req-pendiente">✗ Falta: Al menos 1 letra mayúscula</li>
+                  <li id="item-req-num" class="req-pendiente">✗ Falta: Al menos 1 número</li>
+                </ul>
+              </div>
+
+              <!-- Opción de compartir información Sí o No -->
+              <fieldset class="grupo-radio-privacidad">
+                <legend>¿Deseas compartir tus estadísticas anónimas de reparación con la red distrital?</legend>
+                <div class="opciones-si-no">
+                  <label class="check-etiqueta">
+                    <input type="radio" name="compartir-info" value="si" checked> Sí, compartir
+                  </label>
+                  <label class="check-etiqueta">
+                    <input type="radio" name="compartir-info" value="no"> No, mantener privado
+                  </label>
+                </div>
+              </fieldset>
+
+              <div id="mensaje-global-registro" class="alerta-estado" role="alert"></div>
+              <button type="submit" class="btn btn-acento" style="width: 100%;">Crear mi cuenta</button>
+            </form>
+
+            <!-- Login -->
+            <form id="form-login" class="formulario-auth" style="display: none;" novalidate>
+              <h2>Inicia sesión</h2>
+              <div class="campo-formulario">
+                <label for="login-email">Correo electrónico</label>
+                <input type="email" id="login-email" class="input-select" placeholder="tucorreo@ejemplo.com" required>
+                <span id="feedback-login-email" class="feedback-vivo" aria-live="polite"></span>
+              </div>
+              <div class="campo-formulario">
+                <label for="login-pass">Contraseña</label>
+                <input type="password" id="login-pass" class="input-select" placeholder="Ingresa tu contraseña" required>
+                <span id="feedback-login-pass" class="feedback-vivo" aria-live="polite"></span>
+              </div>
+              <div id="mensaje-global-login" class="alerta-estado" role="alert"></div>
+              <button type="submit" class="btn btn-acento" style="width: 100%;">Ingresar</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         BLOQUE INFERIOR ESTÁNDAR (VISIBLE EN CONSULTA, REGISTRAR TALLER Y COMPARAR;
+         OCULTO EN INICIO Y PERFIL)
+         ================================================================= -->
+    <section id="bloque-estandar-inferior" class="bloque-inferior-ayuda" style="display: none;" aria-label="Sobre nosotros, Contáctanos y Preguntas frecuentes">
+      <div class="grid-estandar-inferior">
+        <article class="caja-estandar-info">
+          <h2>Sobre nosotros</h2>
+          <p>
+            <strong>REPARA CERCA</strong> conecta a los vecinos con talleres locales verificados de bicicletas, electrodomésticos y prendas para impulsar la reparación responsable y reducir desechos en cada distrito.
+          </p>
+        </article>
+
+        <article class="caja-estandar-info">
+          <h2>Contáctanos</h2>
+          <form id="form-contacto-estandar" class="form-mini-contacto" novalidate>
+            <input type="email" id="contacto-correo" class="input-select" placeholder="Tu correo electrónico" required aria-label="Tu correo electrónico">
+            <input type="text" id="contacto-mensaje" class="input-select" placeholder="Escribe tu consulta para la red distrital..." required aria-label="Tu consulta">
+            <button type="submit" class="btn btn-secundario">Enviar consulta</button>
+            <span id="feedback-contacto-estandar" class="feedback-vivo" aria-live="polite"></span>
+          </form>
+        </article>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <h2>Preguntas frecuentes</h2>
+        <div class="lista-faq">
+          <details class="item-faq">
+            <summary>¿Cómo agendo una cita en un taller del distrito?</summary>
+            <p>Ingresa al apartado Consulta, selecciona el taller o haz clic en el botón "AGENDAR ATENCIÓN", elige fecha y horario y recibirás tu código de seguimiento.</p>
+          </details>
+          <details class="item-faq">
+            <summary>¿Cómo consulto el avance de mi reparación?</summary>
+            <p>Con el código entregado al agendar (por ejemplo RC-104), ingrésalo en el buscador de avance de Inicio o Consulta para ver el estado en tiempo real.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: VER DETALLES DEL TALLER -->
+  <div id="modal-detalle-taller" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-taller">
+    <div class="modal-contenido">
+      <div class="modal-header">
+        <div>
+          <span id="modal-cat-taller" class="texto-secundario-sm"></span>
+          <h2 id="modal-titulo-taller">Detalle del taller</h2>
+        </div>
+        <button type="button" class="btn btn-borde" id="btn-cerrar-detalle-taller">Volver</button>
+      </div>
+      <div id="modal-cuerpo-taller"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-borde" id="btn-cancelar-detalle-taller">Cerrar</button>
+        <button type="button" class="btn btn-acento" id="btn-agendar-desde-modal">Agendar en este taller</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: [AGENDAR] COORDINAR ATENCIÓN -->
+  <div id="modal-agendar" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-agendar">
+    <div class="modal-contenido">
+      <div class="modal-header">
+        <div>
+          <span class="texto-secundario-sm">Coordinación de cita distrital</span>
+          <h2 id="modal-titulo-agendar">Agendar atención en taller</h2>
+        </div>
+        <button type="button" class="btn btn-borde" id="btn-cerrar-agendar">Cancelar</button>
+      </div>
+
+      <form id="form-agendar-cita" class="formulario-auth" novalidate>
+        <div class="campo-formulario">
+          <label for="agenda-taller">Selecciona taller</label>
+          <select id="agenda-taller" class="input-select"></select>
+        </div>
+        <div class="campo-formulario">
+          <label for="agenda-objeto">Objeto o falla a reparar</label>
+          <input type="text" id="agenda-objeto" class="input-select" placeholder="Ej. Cambio de cable de freno / Licuadora Oster" required>
+        </div>
+        <div class="campo-formulario">
+          <label for="agenda-fecha">Fecha y turno preferido</label>
+          <input type="date" id="agenda-fecha" class="input-select" required>
+        </div>
+        <div id="alerta-agendar-cita" class="alerta-estado" role="alert"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-borde" id="btn-cancelar-cita">Cancelar</button>
+          <button type="submit" class="btn btn-acento">Confirmar cita y generar código</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer-unico">
+    <div class="footer-contenedor">
+      <span><strong>REPARA CERCA</strong> — Red Distrital de Talleres de Reparación.</span>
+      <div class="footer-enlaces">
+        <a href="#inicio" data-ir="vista-inicio">Inicio</a>
+        <a href="#consulta" data-ir="vista-consulta">Consulta</a>
+        <a href="#talleres" data-ir="vista-talleres">Registrar Taller</a>
+        <a href="#comparar" data-ir="vista-comparar">Comparar</a>
+        <a href="#perfil" data-ir="vista-perfil">Perfil</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
